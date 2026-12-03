@@ -2,6 +2,8 @@
 
 AI写好了几千字长文，想把它变成自己能听的节目？这里提供免费听稿准备工具、可复制的中文请求，以及完整音频例子。先听一份，再用自己的主题试一遍。
 
+> **想听自己手头的电子书？** 「自听」支持在 iPhone/iPad 上导入 EPUB，选一章就能边生成边听。声音在本机生成，支持锁屏和断点续听；不按字数收费，无订阅。可以[拿示例 EPUB 跟着做、先听一段](https://mylisten.vibestation.cn/guides/iphone-epub-audiobook/)，或[在中国大陆 App Store 下载自听](https://apps.apple.com/cn/app/id6790382144)。
+
 ## 先听完整中文例子
 
 - [1582年少掉的十天去哪了？](https://godgod126.github.io/listening-script-kit/learning/calendar-1582/)：约9分13秒，讲清历法标签、闰年规则与地区差异；附天文台来源、计算验证和完整听稿。
