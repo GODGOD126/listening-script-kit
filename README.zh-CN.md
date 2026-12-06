@@ -8,6 +8,8 @@ AI 已经写好了几千字长文，怎样把它整理成可以直接听的节�
 
 [直接打开中文工具箱](https://godgod126.github.io/listening-script-kit/?lang=zh) · [English live toolkit](https://godgod126.github.io/listening-script-kit/?lang=en)
 
+**手上已有一本想读的 EPUB？** 不用先写听稿。用「自听」在 iPhone 或 iPad 导入自己的书，选一章即可边生成边听。可以先到[中文工具箱听《雨停之前》样章](https://godgod126.github.io/listening-script-kit/?lang=zh#mylisten-epub-zh)，或[下载示例 EPUB、查看分章步骤](https://mylisten.vibestation.cn/guides/iphone-epub-audiobook/)。
+
 [下载 v1.3.1 完整 ZIP](https://github.com/GODGOD126/listening-script-kit/releases/download/v1.3.1/listening-script-kit-v1.3.1.zip) · [版本说明](https://github.com/GODGOD126/listening-script-kit/releases/tag/v1.3.1)
 先把整个文件夹解压，再打开 `index.html`；直接在压缩包里打开可能缺少脚本。文件包只含这个公开工具箱，不含 App 工程或语音模型。手机上可以直接使用上方在线入口。
 
