@@ -15,6 +15,11 @@ assert(report.issues.some(x=>x.type==='unclosed'));
 for(const issue of report.issues)assert.equal(draft.slice(issue.start,issue.end).includes('\r'),false);
 assert.equal(analyze('This is one clear spoken paragraph.').issues.length,0);
 assert(analyze('word '.repeat(121)).issues.some(x=>x.type==='long'));
+const multilineDraft='🙂'+'文'.repeat(110)+'\r\n'+'字'.repeat(111)+'\r\n\r\nNext paragraph.';
+const longIssue=analyze(multilineDraft).issues.find(x=>x.type==='long');
+assert(longIssue);
+assert.equal(longIssue.line,1);
+assert.equal(multilineDraft.slice(longIssue.start,longIssue.end),'🙂'+'文'.repeat(110)+'\r\n'+'字'.repeat(111));
 assert(analyze('The formula is $x+y$.').issues.some(x=>x.type==='formula'));
 const source='Literal source note: <script>not executable</script>';
 for(const lang of ['zh','en']){
