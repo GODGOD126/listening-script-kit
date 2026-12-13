@@ -100,3 +100,21 @@
   const requestedLanguage=new URLSearchParams(location.search).get('lang');
   setLanguage(requestedLanguage==='zh'||(requestedLanguage!=='en'&&document.documentElement.lang.startsWith('zh'))?'zh':'en');
 })();
+// The demonstration is kept collapsed until the reader asks for it.
+function showLinkedSample() {
+  const example = document.getElementById('epub-walkthrough');
+  if (example && location.hash === '#epub-walkthrough') {
+    example.open = true;
+    requestAnimationFrame(()=>example.scrollIntoView({block:'start'}));
+  }
+}
+window.addEventListener('hashchange',showLinkedSample);
+showLinkedSample();
+document.getElementById('epub-walkthrough')?.addEventListener('toggle',e=>{
+  if(!e.target.open) e.target.querySelector('video')?.pause();
+});
+document.querySelectorAll('#mylisten-epub-zh audio,#mylisten-epub-zh video').forEach(player=>{
+  player.addEventListener('play',()=>document.querySelectorAll('#mylisten-epub-zh audio,#mylisten-epub-zh video').forEach(other=>{
+    if(other!==player)other.pause();
+  }));
+});

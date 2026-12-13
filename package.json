@@ -4,7 +4,7 @@
   "private": true,
   "description": "Local-only tools for preparing long-form listening scripts. No AI or TTS service.",
   "scripts": {
-    "test": "node tests/core.test.cjs && node tests/examples.test.cjs"
+    "test": "node tests/core.test.cjs && node tests/examples.test.cjs && node tests/markdown-reader.test.cjs"
   },
   "license": "MIT"
 }
