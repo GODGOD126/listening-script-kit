@@ -48,4 +48,64 @@ assert(html.includes('cn_kit_md_listen') && js.includes('cn_md_bijitongbu'));
 assert(html.includes('id="excerpt" readonly') && html.includes('id="trial" hidden'));
 assert(html.includes('核对开头，导入后再检查末尾'));
 assert(!html.includes('预览里的开头和结尾'));
+assert.equal(html.match(/<textarea id="sample-text"[^>]*>([^]*?)<\/textarea>/)[1],sample);
+assert(html.includes('id="sample"') && html.includes('href="#sample"'));
+assert(html.includes('使用这个声音') && html.includes('播放节目'));
 console.log('Markdown listening sample',count(raw),'→',count(sample),'characters. Checks passed.');
+
+// Exercise the shipped controls without a real clipboard or any browser dependencies.
+async function copyPaths(){
+  const vm=require('node:vm');
+  const nodes=new Map([...html.matchAll(/\bid="([^"]+)"/g)].map(m=>[m[1],{
+    value:'',defaultValue:'',textContent:'',hidden:false,handlers:{},
+    addEventListener(type,fn){this.handlers[type]=fn},
+    replaceChildren(){}, appendChild(){}, focus(){},select(){},
+    setSelectionRange(a,b){this.selection=[a,b]}
+  }]));
+  const el=id=>nodes.get(id);
+  el('raw').defaultValue=el('raw').value=raw;
+  el('sample-text').value=sample;
+  el('product').href=html.match(/id="product" href="([^"]+)"/)[1].replaceAll('&amp;','&');
+  const copied=[];
+  const clipboard={writeText:async s=>copied.push(s)};
+  const env={document:{getElementById:el,createElement:()=>({})},
+    window:{NotePrep:{prepare,count,opening}},location:{href:'https://example.org/?from=bijitongbu#sample'},
+    URL, navigator:{clipboard},setTimeout,clearTimeout};
+  vm.runInNewContext(js,env);
+  const click=id=>el(id).handlers.click();
+  assert.equal(new URL(el('product').href).searchParams.get('ct'),'cn_md_bijitongbu');
+  assert.equal(copied.length,0);
+  await click('copy');
+  assert.equal(copied.at(-1),sample);
+  assert(el('status').textContent.includes('播放节目'));
+  const full=sample+'\n\n第二章 窗边\n\n楼下传来扫帚划过石板的声音。天还没完全黑，他想，今晚可以晚一点开灯。';
+  el('raw').value=full;el('raw').handlers.input();
+  assert(!el('trial').hidden);
+  await click('copy');
+  assert.equal(copied.at(-1),full);
+  assert(el('status').textContent.includes('需要完整版'));
+  await click('copy-trial');
+  assert.equal(copied.at(-1),opening(full));
+  assert(count(copied.at(-1))<=100);
+  assert(el('trial-status').textContent.includes('播放节目'));
+  el('out').value='手动修改保留';el('out').handlers.input();
+  await click('copy-sample');
+  assert.equal(copied.at(-1),sample);
+  assert(el('sample-status').textContent.includes('79 字'));
+  assert.equal(el('out').value,'手动修改保留');
+  assert.equal(el('raw').value,full);
+  clipboard.writeText=async()=>{throw new Error('denied')};
+  await click('copy-sample');
+  assert(!el('sample-text').hidden);
+  assert.deepEqual(el('sample-text').selection,[0,sample.length]);
+  assert(el('sample-status').textContent.includes('系统复制'));
+  let end;
+  clipboard.writeText=()=>new Promise(resolve=>{end=resolve});
+  const pending=click('copy');
+  el('out').value='继续编辑';el('out').handlers.input();
+  end(); await pending;
+  assert.equal(el('status').textContent,'');
+  assert.equal(el('out').value,'继续编辑');
+  console.log('Sample, excerpt, full draft, fallback and edited drafts checked.');
+}
+copyPaths().catch(e=>{console.error(e);process.exitCode=1});

@@ -11,7 +11,13 @@
     u.searchParams.set('ct','cn_md_bijitongbu');
     a.href=u.href;
   }
-  function tell(message) {status.textContent=message}
+  let copyId=0;
+  function tell(message) {
+    copyId++;
+    status.textContent=message;
+    $('trial-status').textContent='';
+    $('sample-status').textContent='';
+  }
   function check() {
     const n=count(result.value);
     $('after').textContent=n+' 字';
@@ -102,15 +108,30 @@
       replaceWith(body);tell('已在本机打开文件，原文件保持不变。');
     }catch{tell('请把原笔记存成 UTF-8 文本再试。')}
   });
-  async function copyText(field,description){
+  async function copyText(field,feedback,description){
     mode='';
     const s=field.value;
     if(!s.trim())return;
-    try{await navigator.clipboard.writeText(s);tell('已复制'+description+'。')}
-    catch{field.focus();field.select();field.setSelectionRange(0,field.value.length);tell('已选中'+description+'，请使用系统复制。')}
+    tell('');
+    const key=copyId;
+    const size=count(s);
+    $('sample-text').hidden=true;
+    try{
+      await navigator.clipboard.writeText(s);
+      if(key!==copyId||s!==field.value)return;
+      feedback.textContent='已复制'+description+'（'+size+' 字）。'+
+        (size>100?'生成全文需要完整版。想先免费试听，可以只复制开头一段。':
+        '在自听点「新建一期节目」→「粘贴」→「继续设置」。点「生成节目」，完成后点「播放节目」。');
+    }catch{
+      if(key!==copyId||s!==field.value)return;
+      field.hidden=false;field.focus();field.select();field.setSelectionRange(0,s.length);
+      feedback.textContent='已选中'+description+'，请使用系统复制。';
+    }
   }
-  $('copy').addEventListener('click',()=>copyText(result,'听稿'));
-  $('copy-trial').addEventListener('click',()=>copyText($('excerpt'),'试听段落，听稿保留全文'));
+  $('copy').addEventListener('click',()=>copyText(result,status,'听稿'));
+  $('copy-trial').addEventListener('click',()=>copyText($('excerpt'),$('trial-status'),'开头'));
+  $('copy-sample').hidden=false;
+  $('copy-sample').addEventListener('click',()=>copyText($('sample-text'),$('sample-status'),'《回家的路》'));
   $('export').addEventListener('click',()=>{
     mode='';
     const s=result.value.trim();

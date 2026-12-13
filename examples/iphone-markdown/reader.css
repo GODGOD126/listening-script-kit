@@ -1,5 +1,6 @@
 :root{--bg:#f7f6f0;--fg:#21352b;--green:#1a5a41;--line:#dbdfd6;--dim:#5b695e;--tint:#e7eee4;--paper:#fffefb;color-scheme:light;font:16px/1.7 system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--fg);background:var(--bg)}
 *{box-sizing:border-box}body,h1,h2,h3,p,ol{margin:0}
+[hidden],p[role=status]:empty{display:none!important}
 header,main,footer{max-width:1060px;width:90%;margin:auto}
 header,.row,.store{display:flex;align-items:center;justify-content:space-between;gap:14px}
 header{height:76px;border-bottom:1px solid var(--line);font-size:14px}
@@ -21,4 +22,11 @@ details{margin:17px 0 28px;color:var(--dim);font-size:14px}details[open]{padding
 #trial{margin:10px 0 14px;padding:9px 12px;border-radius:10px;background:var(--tint)}
 #trial summary{font-weight:600}#excerpt{min-height:0;height:8.2em;padding:8px;line-height:1.6;background:var(--paper);flex:none}
 #copy-trial{font-size:14px;padding:7px 12px}
+#sample{scroll-margin-top:16px}
+.sample-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px 15px;margin-top:8px;font-size:14px}
+.sample-actions,#sample-text,#sample-status{grid-column:1/-1}
+.sample-actions button{font-size:14px;padding:9px 14px}
+#sample-status{color:var(--fg);margin:0}
+#sample-text{background:var(--paper);min-height:0;margin:0}
+@media(max-width:390px){.sample-actions{gap:8px 12px;font-size:13px}.sample-actions button{padding:8px 11px}}
 @media(max-width:365px){header{gap:4px;font-size:12px}.intro h1{font-size:25px}.buttons button{font-size:14px;padding:8px}.pane{padding:14px}.count{font-size:12px}}
