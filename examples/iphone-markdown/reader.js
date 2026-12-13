@@ -1,7 +1,7 @@
 'use strict';
 (()=>{
   const $=id=>document.getElementById(id);
-  const {count,prepare}=window.NotePrep;
+  const {count,prepare,opening}=window.NotePrep;
   const source=$('raw'), result=$('out'), initial=source.defaultValue;
   const file=$('upload'), status=$('status'), limit=1024*1024;
   const notes=$('changes'), hint=$('check');
@@ -15,9 +15,15 @@
   function check() {
     const n=count(result.value);
     $('after').textContent=n+' 字';
+    const sample=n>100 && !sourceChanged && opening ? opening(result.value) : '';
+    $('trial').hidden=!sample;
+    $('excerpt').value=sample;
+    $('trial-label').textContent='先用开头 '+count(sample)+' 字免费试声音';
+    if(!sample)$('trial').open=false;
     $('copy').disabled=$('export').disabled=!n;
     hint.textContent=sourceChanged?'原笔记已更新，已保留你修改的听稿。可重新整理。':
       !n?'打开一个文件，或在原笔记里粘贴文字。':
+      !/[\p{L}\p{N}]/u.test(result.value)?'请加入可以朗读的文字或数字。':
       n<=100?'这份听稿在自听的免费体验范围内。':'这份听稿超过 100 字。在自听生成全文需要完整版。';
     $('rebuild').hidden=!modified;
     if(sourceChanged){$('options').open=true;notes.replaceChildren()}
@@ -60,6 +66,7 @@
     mode='';tell('');clearTimeout(timer);
     if(source.value.length>26000 && !modified){
       $('copy').disabled=$('export').disabled=true;
+      $('trial').hidden=true;$('excerpt').value='';
       hint.textContent='正在整理…';timer=setTimeout(redraw,180);
     } else redraw();
   });
@@ -95,12 +102,15 @@
       replaceWith(body);tell('已在本机打开文件，原文件保持不变。');
     }catch{tell('请把原笔记存成 UTF-8 文本再试。')}
   });
-  $('copy').addEventListener('click',async()=>{
+  async function copyText(field,description){
     mode='';
-    const s=result.value;
-    try{await navigator.clipboard.writeText(s);tell('已复制听稿。')}
-    catch{result.focus();result.select();result.setSelectionRange(0,result.value.length);tell('已选中听稿，请使用系统复制。')}
-  });
+    const s=field.value;
+    if(!s.trim())return;
+    try{await navigator.clipboard.writeText(s);tell('已复制'+description+'。')}
+    catch{field.focus();field.select();field.setSelectionRange(0,field.value.length);tell('已选中'+description+'，请使用系统复制。')}
+  }
+  $('copy').addEventListener('click',()=>copyText(result,'听稿'));
+  $('copy-trial').addEventListener('click',()=>copyText($('excerpt'),'试听段落，听稿保留全文'));
   $('export').addEventListener('click',()=>{
     mode='';
     const s=result.value.trim();

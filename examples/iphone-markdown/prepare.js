@@ -2,6 +2,25 @@
 /* A deliberately small Markdown subset. Keep uncertain syntax for review. */
 (function(scope) {
   const count = s => Array.from(s.replace(/\s/gu, '')).length;
+  // One introductory excerpt. The editable text and downloaded Markdown stay complete.
+  function opening(text) {
+    const source = text.trim().replace(/[ \t]{2,}/g,' ').replace(/\n{3,}/g,'\n\n');
+    const clusters = typeof Intl.Segmenter === 'function'
+      ? new Intl.Segmenter('zh', {granularity:'grapheme'}).segment(source) : source;
+    let prefix = '', strong = '', soft = '', n = 0, complete = true;
+    for(const item of clusters){
+      const g = typeof item === 'string' ? item : item.segment;
+      const add = count(g);
+      if(n+add>100){complete=false;break}
+      prefix+=g;n+=add;
+      if(n>=36 && /[。！？!?；;]$/.test(g)) strong=prefix;
+      if(n>=36 && g==='.' && /\s/.test(source[prefix.length]||' '))strong=prefix;
+      if(n>=60 && /[\s，、,:：]/u.test(g))soft=prefix.trim();
+      if(strong && /^["」』”’）】]$/.test(g) && prefix.slice(0,-g.length)===strong)strong=prefix;
+    }
+    const clip = (complete?prefix:strong||soft||prefix).trim();
+    return /[\p{L}\p{N}]/u.test(clip)?clip:'';
+  }
   function prepare(raw) {
     const lines = raw.replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n').split('\n');
     const notes = new Map();
@@ -48,7 +67,7 @@
     }
     return {text:output.join('\n').replace(/\n{3,}/g,'\n\n').trim(),notes:[...notes.entries()]};
   }
-  const api={count,prepare};
+  const api={count,prepare,opening};
   if(typeof module!=='undefined' && module.exports) module.exports=api;
   else scope.NotePrep=api;
 })(globalThis);

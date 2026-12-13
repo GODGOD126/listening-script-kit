@@ -42,6 +42,12 @@ source: https://mylisten.vibestation.cn/guides/iphone-epub-audiobook/
       <div class="row"><label for="out">听稿</label><span class="count" id="after"></span></div>
       <textarea id="out" rows="8" spellcheck="false" placeholder="整理后的正文会出现在这里，可直接修改。" aria-describedby="check"></textarea>
       <p class="tip" id="check" aria-live="polite"></p>
+      <details id="trial" hidden>
+        <summary id="trial-label">先复制开头试听</summary>
+        <textarea id="excerpt" readonly rows="4" aria-label="开头试听稿"></textarea>
+        <button id="copy-trial" type="button">复制这一段</button>
+        <p class="tip">粘贴到自听的「新建一期节目」，点「继续设置」选声音，再点「生成节目」。下方仍可保存全文。</p>
+      </details>
       <div class="row buttons">
         <button id="copy" type="button">复制听稿</button>
         <button id="export" type="button" class="primary">下载听稿 .md</button>
@@ -56,7 +62,7 @@ source: https://mylisten.vibestation.cn/guides/iphone-epub-audiobook/
   </details>
   <section class="sample" aria-label="原声示例">
     <div><h2>听听《雨停之前》的第一章</h2>
-    <p>同一段文字，用自听的「浩然」音色生成。约 16 秒。</p></div>
+    <p>这是 79 字的固定样音。想听到相同的声音，选择「浩然」。</p></div>
     <audio controls preload="none" aria-label="播放固定样章《回家的路》" src="https://mylisten.vibestation.cn/assets/mylisten-sample-way-home.m4a"></audio>
     <p class="samplelinks"><a href="sample.md" download="回家的路.md">下载示例 .md</a>　<a href="https://mylisten.vibestation.cn/assets/mylisten-sample-way-home.m4a">打开示例音频</a></p>
   </section>
@@ -64,15 +70,15 @@ source: https://mylisten.vibestation.cn/guides/iphone-epub-audiobook/
     <h2>在 iPhone 上听自己的笔记</h2>
     <ol>
       <li><h3>保存一份听稿</h3><p>如果你用笔记同步助手把文章存进了 Obsidian，在笔记库找到这篇文章的 .md 文件，或直接复制正文。把不想听的内容去掉，再把听稿保存到 iPhone 的「文件」里。</p></li>
-      <li><h3>在自听里导入</h3><p>打开「新建一期节目」，点「导入文稿」，选择 .md 文件。看一眼预览里的开头和结尾，确认无误后导入。只有一小段时，也可以把正文直接粘贴进来。</p></li>
-      <li><h3>选个声音，开始听</h3><p>点「继续设置」，选好声音，再点「生成节目」。音频在设备上生成，保存后能锁屏听，也能接着上次的位置播。</p></li>
+      <li><h3>在自听里导入</h3><p>打开「新建一期节目」，点「导入文稿」，选择 .md 文件。先在预览里核对开头，导入后再检查末尾。要是只想试试声音，可以直接粘贴一小段。</p></li>
+      <li><h3>选个声音，开始听</h3><p>点「继续设置」，在「语言与声音」里选好声音，再点「生成节目」。如果长稿直接进入书籍目录，就在「默认音色」选声音，按章播放。</p></li>
     </ol>
     <div class="store">
       <p>自听可免费体验每篇 100 字以内的文稿。长文生成、导出音频需完整版。中国区一次购买 9 元，无订阅。价格以商店显示为准。</p>
       <a id="product" href="https://apps.apple.com/cn/app/id6790382144?pt=129117982&amp;ct=cn_kit_md_listen&amp;mt=8" rel="noopener">在 App Store 查看自听 ↗</a>
     </div>
     <h3>手里有 EPUB，也要整理成文字吗？</h3>
-    <p>不用。能正常提取正文的无加密 EPUB 可以直接导入自听，点目录里想听的那一章就行。<a href="https://mylisten.vibestation.cn/guides/iphone-epub-audiobook/">用同一本 EPUB 试试</a>，或看<a href="../../?lang=zh#epub-walkthrough">带原声的导入演示</a>。</p>
+    <p>不用。能正常提取正文的无加密 EPUB 可以直接导入自听。在目录里点想听的那一章，手机就会在本机生成音频。每章 100 字以内可免费生成，超过 100 字需完整版。<a href="https://mylisten.vibestation.cn/guides/iphone-epub-audiobook/">用同一本 EPUB 试试</a>，或看<a href="../../?lang=zh#epub-walkthrough">带原声的导入演示</a>。</p>
     <p class="related"><a href="https://www.bijitongbu.com/tutorials/zhihu-clip-tutorial/" rel="noopener">笔记同步助手的文章保存教程 ↗</a>　<a href="../markdown-notes-zh/">如何处理笔记里的表格和双链</a></p>
   </section>
 </main>
